@@ -1,0 +1,47 @@
+# verifies if the user typed in a proper sequence. if not, prompt user again to type in a sequence.
+while True:
+    sequence = input("Enter a DNA sequence:\n")
+    # manually type in sequence using the command line
+    sequence = sequence.upper()
+    # converts all letters in sequence to uppercase
+    if set(sequence).issubset({"A", "T", "G", "C"}):
+        break
+    print("Unknown sequence. Please enter a proper DNA sequence.")
+length = len(sequence)
+
+# counts number of A, T, C, and G
+a_count = sequence.count("A")
+t_count = sequence.count("T")
+g_count = sequence.count("G")
+c_count = sequence.count("C")
+
+# uses the total count of G + C divided by sequence length to calculate the percentage of GC content
+gc_content = ((g_count + c_count) / length) * 100
+
+# from DNA to RNA A is converted to U instead of T
+rna = sequence.replace("T", "U")
+
+# A -> T (and vice versa) C -> G (and vice versa)
+complement = sequence.translate(str.maketrans("ATGC", "TACG"))
+# from 5' to 3' translated 3' to 5', then reversed so it's in the 5' to 3' direction
+reverse_complement = complement[::-1]
+
+# print results
+print("\nResults")
+print("-------")
+print(f"Length: {length} bp") # calculate length of sequence
+print(f"A: {a_count}")
+print(f"T: {t_count}")
+print(f"G: {g_count}")
+print(f"C: {c_count}")
+
+print(f"\nGC Content: {gc_content:.2f}%") # round to 2 decimal places
+
+print("\nRNA Transcript:")
+print(rna)
+
+print("\nComplement:")
+print(complement)
+
+print("\nReverse Complement:")
+print(reverse_complement)
